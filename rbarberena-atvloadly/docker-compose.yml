@@ -8,7 +8,7 @@ services:
   atvloadly:
     # Pinned by digest: re-signing runs unattended, so an in-place `latest`
     # must not change what's running without a deliberate version bump here.
-    image: bitxeno/atvloadly:v0.8.6@sha256:393f7599f9d7976a53d6521ac4034737c5aaf8b7cf9889fe3155620787615d9a
+    image: bitxeno/atvloadly:v0.9.6@sha256:d08fa6900e1382f02eadf361bf6fd088c5078cf48a51a50ef541042867c034b5
     restart: unless-stopped
     # Shown to the Apple TV as the pairing host name.
     hostname: atvloadly
