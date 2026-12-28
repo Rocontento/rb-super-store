@@ -1,0 +1,44 @@
+name: Bump atvloadly
+
+# Publishes new atvloadly releases to this store. Nothing changes on the Umbrel
+# until the update is accepted there, so that click stays the deliberate step.
+on:
+  schedule:
+    - cron: "23 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Update version and digest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd rbarberena-atvloadly
+          tag=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/bitxeno/atvloadly/releases/latest | jq -r .tag_name)
+          [[ $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Unexpected tag: $tag"; exit 1; }
+          export new=${tag#v}
+          old=$(sed -n 's/^version: "\(.*\)"$/\1/p' umbrel-app.yml)
+          if [[ $(printf '%s\n' "$old" "$new" | sort -V | tail -1) == "$old" ]]; then
+            echo "Already at $old"; exit 0
+          fi
+
+          # Fails (and retries tomorrow) if the image isn't on Docker Hub yet.
+          export digest=$(curl -fsSL "https://hub.docker.com/v2/repositories/bitxeno/atvloadly/tags/$tag" | jq -r .digest)
+          [[ $digest =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "Unexpected digest: $digest"; exit 1; }
+
+          perl -pi -e 's/(image: bitxeno\/atvloadly:).*/$1v$ENV{new}\@$ENV{digest}/' docker-compose.yml
+          perl -0pi -e 's/^version: ".*"$/version: "$ENV{new}"/m; s/^releaseNotes:.*\z/releaseNotes: >-\n  Actualiza atvloadly a la v$ENV{new}. Cambios:\n  https:\/\/github.com\/bitxeno\/atvloadly\/releases\/tag\/v$ENV{new}\n/ms' umbrel-app.yml
+          grep -qF "image: bitxeno/atvloadly:$tag@$digest" docker-compose.yml
+          grep -qF "version: \"$new\"" umbrel-app.yml
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "atvloadly $new"
+          git push
