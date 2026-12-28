@@ -3,7 +3,7 @@ id: rbarberena-matter-panel
 name: Matter Panel
 tagline: El panel de Matter Server, protegido con el login de Umbrel
 category: networking
-version: "1.0.0"
+version: "1.0.1"
 # The dashboard only connects by itself when its address contains ":5580",
 # which ":55800" does. Another port needs PRODUCTION_MODE=true in Matter Server.
 port: 55800
@@ -13,9 +13,9 @@ description: >-
 
 
   Para que nadie pueda saltarse el login, añade en los ajustes de Matter Server
-  la variable de entorno LISTEN_ADDRESS con el valor 127.0.0.1. Así el puerto
-  5580 solo responde dentro del Umbrel. Home Assistant debe conectarse a
-  ws://127.0.0.1:5580/ws.
+  la variable de entorno LISTEN_ADDRESS con el valor ::1 (con 127.0.0.1 no
+  basta: umbrelOS reenvía ahí el puerto 5580 de la red). Sin ese ajuste, este
+  panel tampoco conecta. Home Assistant debe usar ws://localhost:5580/ws.
 developer: Rocontento
 website: https://github.com/Rocontento/rb-super-store
 submitter: Rocontento
@@ -29,4 +29,5 @@ defaultUsername: ""
 defaultPassword: ""
 icon: https://raw.githubusercontent.com/getumbrel/umbrel-apps-gallery/master/matter-server/icon.svg
 gallery: []
-releaseNotes: ""
+releaseNotes: >-
+  Se conecta a Matter Server por ::1, para poder cerrar el puerto 5580 a la red.

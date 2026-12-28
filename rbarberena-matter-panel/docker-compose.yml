@@ -2,8 +2,9 @@ services:
   app_proxy:
     environment:
       # Matter Server runs on the host network, so the login points at the
-      # Umbrel itself instead of a container.
-      APP_HOST: 127.0.0.1
+      # Umbrel itself instead of a container. It has to be ::1: umbrelOS forwards
+      # LAN traffic on port 5580 to 127.0.0.1, which would skip the login.
+      APP_HOST: "::1"
       APP_PORT: 5580
 
   # Does nothing: umbrelOS needs every app to run at least one container.
