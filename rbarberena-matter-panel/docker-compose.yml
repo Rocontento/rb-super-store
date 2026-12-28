@@ -1,0 +1,21 @@
+services:
+  app_proxy:
+    environment:
+      # Matter Server runs on the host network, so the login points at the
+      # Umbrel itself instead of a container.
+      APP_HOST: 127.0.0.1
+      APP_PORT: 5580
+
+  # Does nothing: umbrelOS needs every app to run at least one container.
+  idle:
+    image: busybox:1.37@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
+    command: ["sleep", "infinity"]
+    init: true
+    restart: unless-stopped
+    user: "1000:1000"
+    network_mode: none
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
