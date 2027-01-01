@@ -3,7 +3,7 @@ id: rbarberena-atvloadly
 name: atvloadly
 tagline: Instala apps en tu Apple TV y las vuelve a firmar sola cada 7 días
 category: developer
-version: "0.10.0"
+version: "0.10.1"
 port: 5533
 description: >-
   atvloadly es como Sideloadly, pero vive en tu Umbrel en lugar de en tu Mac.
@@ -54,5 +54,5 @@ gallery:
   - https://raw.githubusercontent.com/bitxeno/atvloadly/master/docs/preview/home.png
   - https://raw.githubusercontent.com/bitxeno/atvloadly/master/docs/preview/install.png
 releaseNotes: >-
-  Actualiza atvloadly a la v0.10.0. Cambios:
-  https://github.com/bitxeno/atvloadly/releases/tag/v0.10.0
+  Actualiza atvloadly a la v0.10.1. Cambios:
+  https://github.com/bitxeno/atvloadly/releases/tag/v0.10.1
